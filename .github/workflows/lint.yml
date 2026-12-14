@@ -16,14 +16,9 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-go@v3
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/bootstrap
         with:
           go-version-file: go.mod
-          cache: true
-          cache-dependency-path: go.sum
-      - uses: golangci/golangci-lint-action@v3
-        with:
-          version: v1.54
-          skip-cache: true
-          args: --timeout 10m --verbose
+          cache-key-prefix: lint
+      - run: make static-analysis
