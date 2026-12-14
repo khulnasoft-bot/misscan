@@ -22,7 +22,7 @@ SUCCESS := $(BOLD)$(GREEN)
 # Test variables #################################
 # NOTE: baseline threshold - pkg/providers is mostly schema declarations with few tests.
 # Ratchet this toward 80 as test coverage is backfilled.
-COVERAGE_THRESHOLD := 60  # the quality gate lower threshold for unit test total % coverage (by function statements)
+COVERAGE_THRESHOLD := 65  # the quality gate lower threshold for unit test total % coverage (by function statements)
 
 define title
     @printf '$(TITLE)$(1)$(RESET)\n'
