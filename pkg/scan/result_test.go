@@ -3,9 +3,10 @@ package scan_test
 import (
 	"testing"
 
+	"github.com/stretchr/testify/assert"
+
 	"github.com/khulnasoft-lab/misscan/pkg/scan"
 	"github.com/khulnasoft-lab/misscan/pkg/types"
-	"github.com/stretchr/testify/assert"
 )
 
 func Test_Occurrences(t *testing.T) {

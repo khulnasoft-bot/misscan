@@ -5,9 +5,10 @@ import (
 	"embed"
 	"testing"
 
-	"github.com/khulnasoft-lab/misscan/pkg/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 //go:embed all:testdata/policies

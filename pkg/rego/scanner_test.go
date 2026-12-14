@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/khulnasoft-lab/misscan/pkg/severity"
-	"github.com/khulnasoft-lab/misscan/pkg/types"
 	"github.com/liamg/memoryfs"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/khulnasoft-lab/misscan/pkg/scanners/options"
+	"github.com/khulnasoft-lab/misscan/pkg/severity"
+	"github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 func CreateFS(t *testing.T, files map[string]string) fs.FS {

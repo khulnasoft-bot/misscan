@@ -3,14 +3,12 @@ package state
 import (
 	"testing"
 
-	"github.com/khulnasoft-lab/misscan/pkg/providers/aws/ec2"
-
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
+	"github.com/stretchr/testify/assert"
 
 	"github.com/khulnasoft-lab/misscan/pkg/providers/aws"
+	"github.com/khulnasoft-lab/misscan/pkg/providers/aws/ec2"
 	"github.com/khulnasoft-lab/misscan/pkg/providers/aws/rds"
-
-	"github.com/stretchr/testify/assert"
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 func Test_Merging(t *testing.T) {

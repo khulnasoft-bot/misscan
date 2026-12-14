@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/khulnasoft-lab/misscan/pkg/types"
-
 	"github.com/stretchr/testify/assert"
+
+	"github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 func Test_SliceConversion(t *testing.T) {

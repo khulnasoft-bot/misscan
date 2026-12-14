@@ -3,11 +3,12 @@ package rego
 import (
 	"testing"
 
-	"github.com/khulnasoft-lab/misscan/pkg/rules"
-	rules2 "github.com/khulnasoft-lab/tunnel-audit"
 	"github.com/open-policy-agent/opa/ast"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/khulnasoft-lab/misscan/pkg/rules"
+	rules2 "github.com/khulnasoft-lab/tunnel-audit"
 )
 
 func Test_EmbeddedLoading(t *testing.T) {
