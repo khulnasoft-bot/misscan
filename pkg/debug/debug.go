@@ -75,7 +75,7 @@ func LogSystemInfo(w io.Writer, appVersion string) {
 	sys.Log("TERM      %s", os.Getenv("TERM"))
 	sys.Log("SHELL     %s", os.Getenv("SHELL"))
 	sys.Log("GOVERSION %s", runtime.Version())
-	sys.Log("GOROOT    %s", runtime.GOROOT())
+	sys.Log("GOROOT    %s", runtime.GOROOT()) //nolint:staticcheck // build-time GOROOT is the intended value here
 	sys.Log("CGO       %t", cgoEnabled)
 	sys.Log("CPUCOUNT  %d", runtime.NumCPU())
 	sys.Log("MAXPROCS  %d", runtime.GOMAXPROCS(0))

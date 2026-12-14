@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
-
 	"github.com/zclconf/go-cty/cty"
+
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 type Ignore struct {

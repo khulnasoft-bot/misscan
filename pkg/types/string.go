@@ -21,19 +21,19 @@ func String(str string, m Metadata) StringValue {
 }
 func StringDefault(value string, m Metadata) StringValue {
 	b := String(value, m)
-	b.BaseAttribute.metadata.isDefault = true
+	b.metadata.isDefault = true
 	return b
 }
 
 func StringUnresolvable(m Metadata) StringValue {
 	b := String("", m)
-	b.BaseAttribute.metadata.isUnresolvable = true
+	b.metadata.isUnresolvable = true
 	return b
 }
 
 func StringExplicit(value string, m Metadata) StringValue {
 	b := String(value, m)
-	b.BaseAttribute.metadata.isExplicit = true
+	b.metadata.isExplicit = true
 	return b
 }
 

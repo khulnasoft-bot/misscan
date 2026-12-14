@@ -55,13 +55,13 @@ func Map(value map[string]string, m Metadata) MapValue {
 
 func MapDefault(value map[string]string, m Metadata) MapValue {
 	b := Map(value, m)
-	b.BaseAttribute.metadata.isDefault = true
+	b.metadata.isDefault = true
 	return b
 }
 
 func MapExplicit(value map[string]string, m Metadata) MapValue {
 	b := Map(value, m)
-	b.BaseAttribute.metadata.isExplicit = true
+	b.metadata.isExplicit = true
 	return b
 }
 

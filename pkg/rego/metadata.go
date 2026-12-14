@@ -5,14 +5,15 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/mitchellh/mapstructure"
+	"github.com/open-policy-agent/opa/ast"
+	"github.com/open-policy-agent/opa/rego"
+
 	"github.com/khulnasoft-lab/misscan/pkg/framework"
 	"github.com/khulnasoft-lab/misscan/pkg/providers"
 	"github.com/khulnasoft-lab/misscan/pkg/scan"
 	"github.com/khulnasoft-lab/misscan/pkg/severity"
 	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
-	"github.com/mitchellh/mapstructure"
-	"github.com/open-policy-agent/opa/ast"
-	"github.com/open-policy-agent/opa/rego"
 )
 
 type StaticMetadata struct {

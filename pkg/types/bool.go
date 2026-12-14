@@ -47,19 +47,19 @@ func Bool(value bool, metadata Metadata) BoolValue {
 
 func BoolDefault(value bool, metadata Metadata) BoolValue {
 	b := Bool(value, metadata)
-	b.BaseAttribute.metadata.isDefault = true
+	b.metadata.isDefault = true
 	return b
 }
 
 func BoolUnresolvable(m Metadata) BoolValue {
 	b := Bool(false, m)
-	b.BaseAttribute.metadata.isUnresolvable = true
+	b.metadata.isUnresolvable = true
 	return b
 }
 
 func BoolExplicit(value bool, metadata Metadata) BoolValue {
 	b := Bool(value, metadata)
-	b.BaseAttribute.metadata.isExplicit = true
+	b.metadata.isExplicit = true
 	return b
 }
 

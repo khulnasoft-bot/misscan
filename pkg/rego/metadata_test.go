@@ -3,10 +3,11 @@ package rego
 import (
 	"testing"
 
-	"github.com/khulnasoft-lab/misscan/pkg/framework"
-	"github.com/khulnasoft-lab/misscan/pkg/scan"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/khulnasoft-lab/misscan/pkg/framework"
+	"github.com/khulnasoft-lab/misscan/pkg/scan"
 )
 
 func Test_UpdateStaticMetadata(t *testing.T) {

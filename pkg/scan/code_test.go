@@ -5,13 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
-
+	"github.com/liamg/memoryfs"
 	"github.com/stretchr/testify/assert"
-
 	"github.com/stretchr/testify/require"
 
-	"github.com/liamg/memoryfs"
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 func TestResult_GetCode(t *testing.T) {

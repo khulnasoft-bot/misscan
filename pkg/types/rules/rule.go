@@ -14,5 +14,5 @@ func (r *RegisteredRule) GetRule() scan.Rule {
 }
 
 func (r *RegisteredRule) AddLink(link string) {
-	r.Rule.Links = append([]string{link}, r.Rule.Links...)
+	r.Links = append([]string{link}, r.Links...)
 }

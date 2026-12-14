@@ -4,14 +4,12 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 
 	"github.com/khulnasoft-lab/misscan/pkg/providers/aws"
 	"github.com/khulnasoft-lab/misscan/pkg/providers/aws/s3"
-
-	"github.com/stretchr/testify/assert"
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 func Test_RegoConversion(t *testing.T) {

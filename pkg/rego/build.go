@@ -5,10 +5,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/khulnasoft-lab/misscan/pkg/rego/schemas"
-	"github.com/khulnasoft-lab/misscan/pkg/types"
 	"github.com/open-policy-agent/opa/ast"
 	"github.com/open-policy-agent/opa/util"
+
+	"github.com/khulnasoft-lab/misscan/pkg/rego/schemas"
+	"github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 func BuildSchemaSetFromPolicies(policies map[string]*ast.Module, paths []string, fsys fs.FS) (*ast.SchemaSet, bool, error) {

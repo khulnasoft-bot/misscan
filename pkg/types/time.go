@@ -50,19 +50,19 @@ func Time(value time.Time, m Metadata) TimeValue {
 
 func TimeDefault(value time.Time, m Metadata) TimeValue {
 	b := Time(value, m)
-	b.BaseAttribute.metadata.isDefault = true
+	b.metadata.isDefault = true
 	return b
 }
 
 func TimeExplicit(value time.Time, m Metadata) TimeValue {
 	b := Time(value, m)
-	b.BaseAttribute.metadata.isExplicit = true
+	b.metadata.isExplicit = true
 	return b
 }
 
 func TimeUnresolvable(m Metadata) TimeValue {
 	b := Time(time.Time{}, m)
-	b.BaseAttribute.metadata.isUnresolvable = true
+	b.metadata.isUnresolvable = true
 	return b
 }
 

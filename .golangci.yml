@@ -1,48 +1,64 @@
+version: "2"
 linters:
-  disable-all: true
+  default: none
   enable:
+    - bodyclose
+    - cyclop
+    - durationcheck
     - errcheck
-    - gosimple
+    - errname
+    - errorlint
+    - gocritic
+    - gosec
     - govet
     - ineffassign
     - staticcheck
     - unused
-    - bodyclose
-    - cyclop
-    - durationcheck
-    - errname
-    - errorlint
-    - exportloopref
+  settings:
+    cyclop:
+      max-complexity: 18
+    gocritic:
+      disabled-checks:
+        - singleCaseSwitch
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      # OPA v0 compatibility packages are deprecated upstream but still required
+      # until the rego engine is migrated to github.com/open-policy-agent/opa/v1.
+      - linters:
+          - staticcheck
+        path: pkg/rego/
+        text: "is deprecated"
+      - linters:
+          - gosec
+        path: rules/
+      # Allow unused variables that are necessary for EngineMetadata,
+      # since they are referenced from .rego files.
+      - linters:
+          - unused
+        path: rules/*/(.+)\.tf|cf\.go
+        text: '`.+(Good|Bad)Examples|Links|RemediationMarkdown` is unused'
+      - linters:
+          - cyclop
+          - errorlint
+          - gocritic
+          - gosec
+        path: pkg/scanners/terraform/parser/funcs/
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
     - goimports
-    - gocritic
-    - gosec
-
-linters-settings:
-  cyclop:
-    max-complexity: 18
-  gocritic:
-    disabled-checks:
-      - singleCaseSwitch
-
-issues:
-  exclude-rules:
-    - path: "."
-      linters:
-        - typecheck
-    - path: rules/
-      linters:
-        - gosec
-
-    # Allow unused variables that are necessary for EngineMetadata,
-    # since they are referenced from .rego files.
-    - path: 'rules/*/(.+)\.tf|cf\.go'
-      text: "`.+(Good|Bad)Examples|Links|RemediationMarkdown` is unused"
-      linters:
-        - unused
-
-    - path: pkg/scanners/terraform/parser/funcs/
-      linters:
-        - cyclop
-        - errorlint
-        - gocritic
-        - gosec
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

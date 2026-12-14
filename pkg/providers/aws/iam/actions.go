@@ -2,5 +2,4 @@
 
 package iam
 
-var allowedActionsForResourceWildcardsMap = map[string]struct{}{
-}
+var allowedActionsForResourceWildcardsMap = map[string]struct{}{}

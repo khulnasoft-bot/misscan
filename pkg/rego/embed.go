@@ -6,9 +6,10 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/open-policy-agent/opa/ast"
+
 	"github.com/khulnasoft-lab/misscan/pkg/rules"
 	rules2 "github.com/khulnasoft-lab/tunnel-audit"
-	"github.com/open-policy-agent/opa/ast"
 )
 
 func init() {

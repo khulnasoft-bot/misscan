@@ -1,74 +1,94 @@
 # Architecture
 
-This document aims to answer the question *Where is the code that does X?*
+This document answers the question *where is the code that does X?*
 
-For more information please check out our [contributing guide](CONTRIBUTING.md).
+For contribution guidance see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Overview
+## What this repo is
 
-The following diagram shows the high-level architecture of the project:
+misscan is a **Go library** of shared building blocks for misconfiguration
+scanning, consumed by [Tunnel](https://github.com/khulnasoft/tunnel) and its
+companion repos (`tunnel-iac`, `tunnel-aws`). It contains:
+
+- **Provider schemas** — Go structs describing cloud resources per provider
+  (`pkg/providers/...`), where every attribute is a `pkg/types` value carrying
+  source metadata (file, line, resolution state).
+- **Terraform/HCL parsing** — `pkg/terraform` turns HCL into blocks,
+  attributes, and modules, including `count`/`for_each` expansion.
+- **A Rego engine wrapper** — `pkg/rego` evaluates OPA policies against the
+  provider state, with conversion helpers and JSON schemas for policy input.
+- **A rule registry** — `pkg/rules` + `internal/rules` hold registered rules.
+  The actual checks live in
+  [tunnel-audit](https://github.com/khulnasoft-lab/tunnel-audit) and are pulled
+  in via blank imports in `pkg/rules/rules.go`.
+- **Dev tooling** — `cmd/schema` (JSON schema generation), `cmd/coverage`
+  (rule/spec coverage reporting), `cmd/allowed_actions` (Terraform provider
+  allowed-action list generation).
+
+There is no standalone scanner CLI here; scanning orchestration lives in the
+consumer repos.
+
+## Data flow
 
 ```mermaid
 graph TD;
-    tf[Terraform]
-    cf[CloudFormation]
-    aws[Live AWS Account]
-    k8s[Kubernetes YAML]
-    df[Dockerfiles]
-    k8sparser[Kubernetes Parser/Scanner]
-    dfparser[Dockerfile Parser/Scanner]
-    tfparser[Terraform Parser/Scanner]
-    cfparser[CloudFormation Parser/Scanner]
-    tfadapter[Terraform Adapter]
-    cfadapter[CloudFormation Adapter]
-    awsadapter[AWS Adapter]
-    rules[Rules Engine]
-    tf --> tfparser
-    cf --> cfparser
-    k8s --> k8sparser
-    df --> dfparser
-    tfparser --> tfadapter
-    cfparser --> cfadapter
-    aws --> awsadapter
-    tfadapter --> rules
-    cfadapter --> rules
-    awsadapter --> rules
-    k8sparser --> rules
-    dfparser --> rules
+    tf[Terraform / HCL files]
+    cf[CloudFormation templates]
+    api[Live cloud APIs]
+    iac[tunnel-iac adapters]
+    aws[tunnel-aws adapters]
+    tfparse[pkg/terraform parser]
+    providers[pkg/providers schemas]
+    types[pkg/types metadata values]
+    state[pkg/state State]
+    rego[pkg/rego OPA engine]
+    audit[tunnel-audit policies]
+    rules[pkg/rules registry]
+    results[pkg/scan results]
+
+    tf --> tfparse
+    tfparse --> providers
+    cf --> iac --> providers
+    api --> aws --> providers
+    providers --> types --> state
+    state --> rego
+    audit --> rego
+    rego --> rules --> results
 ```
 
-## Component breakdown
+Adapters that turn source formats (Terraform plans, CloudFormation, live API
+responses) into `pkg/providers` structs live in the consumer repos, not here.
 
-misscan is further divided into 3 high level components as shown below
-![misscan-components.png](.github/images/misscan-components.png)
+## Project layout
 
-## Scanning Overview
+- `cmd/` - Developer tools: `schema` (regenerate JSON schemas), `coverage`
+  (rule coverage report), `allowed_actions` (provider action allow-list).
+- `internal/rules` - Rule registry implementation (register/deregister/query).
+- `pkg/providers` - Provider/service/resource schema structs. One subpackage
+  per provider (`aws`, `azure`, `google`, `kubernetes`, `github`, `oracle`,
+  `openstack`, `nifcloud`, `cloudstack`, `digitalocean`, `dockerfile`, ...)
+  with one subpackage per service.
+- `pkg/types` - Typed values (`StringValue`, `BoolValue`, `IntValue`, `Map`,
+  ...) that wrap primitives with `Metadata` (source range, default/explicit/
+  unresolvable flags).
+- `pkg/terraform` - HCL parsing: `Block`, `Attribute`, `Module`, expansion of
+  `count`/`for_each`, ignore handling.
+- `pkg/rego` - OPA integration: policy loading/embedding, custom functions,
+  result/metadata mapping. `pkg/rego/convert` maps Go values to Rego;
+  `pkg/rego/schemas` builds JSON schemas for policy input.
+- `pkg/rules` - Public facade over `internal/rules`; `rules.go` blank-imports
+  every tunnel-audit check package to register them.
+- `pkg/scan` - `Rule` interface, `Result`/`Annotation` types consumed by
+  formatters in consumer repos.
+- `pkg/state` - `State` struct aggregating all provider states, with merge
+  support.
+- `pkg/framework`, `pkg/severity`, `pkg/scanners/options`, `pkg/debug` -
+  supporting types: framework selection (cis/aws presets), severity model,
+  scanner/parser functional options, debug logging.
+- `test/testutil` - Shared test helpers.
 
-The diagram below shows the process for parsing -> adapting -> scanning -> reporting.
+## Development
 
-> Note: Source code files (Terraform, CloudFormation) come in on a filesystem. AWS cloud scanning is done with AWS Creds being passed by Tunnel
-
-
-
-![Scanning Overview](.github/images/scanner_process.svg)
-
-## Project Layout
-
-The directory structure is broken down as follows:
-
-- `avd_docs/` - The source for the [AVD documentation](https://khulnasoft-lab.github.io/avd/).
-- `cmd/` - The source for the `misscan` CLI. This CLI tool is primarily used during development for end-to-end testing without needing to pull the library into tunnel/tfsecurity etc.
-- `internal/adapters` - Adapters take input - such as a Terraform file or an AWS account - and _adapt_ it to a common format that can be used by the rules engine. This is where the bulk of the code is for supporting new cloud providers.
-- `rules` - All of the rules and policies are defined in this directory.
-- `pkg/detection` - Used for sniffing file types from both file name and content. This is done so that we can determine the type of file we're dealing with and then pass it to the correct parser.
-- `pkg/extrafs` - Wraps `os.DirFS` to provide a filesystem that can also resolve symlinks.
-- `pkg/formatters` - Used to format scan results in specific formats, such as JSON, CheckStyle, CSV, SARIF, etc.
-- `pkg/providers` - A series of data structures for describing cloud providers and their resources as a common schema.
-- `pkg/rego` - A package for evaluating Rego rules against given inputs.
-- `pkg/rules` - This package exposes internal rules, and imports them accordingly (see _rules.go_).
-- `pkg/scan` - Useful structs and functions for rules and scan results.
-- `pkg/scanners` - Scanners for various inputs. For example, the `terraform` scanner will scan a Terraform directory and return a list of resources.
-- `pkg/state` - The overall state object for Cloud providers is defined here. You should add to the `State` struct if you want to add a new cloud provider.
-- `pkg/terraform` - Data structures for describing Terraform resources and modules.
-- `pkg/types` - Useful types. Our types wrap a simple data type (e.g. `bool`) and add various metadata to it, such as file name and line number where it was defined.
-- `test` - Integration tests and other high-level tests that require a full build of the project.
+See the Makefile (`make help`) — `make bootstrap` installs pinned tooling into
+`./.tmp`, `make static-analysis` runs tidy/lint/license checks, `make unit`
+runs tests with a coverage gate, and `make test` runs the race-enabled suite.

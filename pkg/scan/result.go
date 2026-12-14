@@ -7,9 +7,8 @@ import (
 	"reflect"
 	"strings"
 
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
-
 	"github.com/khulnasoft-lab/misscan/pkg/severity"
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 type Status uint8
@@ -224,7 +223,7 @@ func getMetadataFromSource(source interface{}) misscanTypes.Metadata {
 	}
 
 	metaValue := reflect.ValueOf(source)
-	if metaValue.Kind() == reflect.Ptr {
+	if metaValue.Kind() == reflect.Pointer {
 		metaValue = metaValue.Elem()
 	}
 	metaVal := metaValue.FieldByName("Metadata")

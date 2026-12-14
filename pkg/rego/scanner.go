@@ -9,15 +9,16 @@ import (
 	"io/fs"
 	"strings"
 
+	"github.com/open-policy-agent/opa/ast"
+	"github.com/open-policy-agent/opa/rego"
+	"github.com/open-policy-agent/opa/storage"
+
 	"github.com/khulnasoft-lab/misscan/pkg/debug"
 	"github.com/khulnasoft-lab/misscan/pkg/framework"
 	"github.com/khulnasoft-lab/misscan/pkg/rego/schemas"
 	"github.com/khulnasoft-lab/misscan/pkg/scan"
 	"github.com/khulnasoft-lab/misscan/pkg/scanners/options"
 	"github.com/khulnasoft-lab/misscan/pkg/types"
-	"github.com/open-policy-agent/opa/ast"
-	"github.com/open-policy-agent/opa/rego"
-	"github.com/open-policy-agent/opa/storage"
 )
 
 var _ options.ConfigurableScanner = (*Scanner)(nil)

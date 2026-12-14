@@ -76,12 +76,12 @@ func sanitise(s string) string {
 
 func (b *builder) readProperty(name string, parent, inputType reflect.Type, indent int) (*Property, error) {
 
-	if inputType.Kind() == reflect.Ptr {
+	if inputType.Kind() == reflect.Pointer {
 		inputType = inputType.Elem()
 	}
 
 	switch inputType.String() {
-	case "types.Metadata", "types.Range", "types.Reference":
+	case "types.Metadata", "types.Range":
 		return nil, nil
 	}
 
@@ -120,46 +120,6 @@ func (b *builder) readProperty(name string, parent, inputType reflect.Type, inde
 		}, nil
 	}
 
-	switch inputType.Name() {
-	case "BoolValue":
-		return &Property{
-			Type: "object",
-			Properties: map[string]Property{
-				"value": {
-					Type: "boolean",
-				},
-			},
-		}, nil
-	case "IntValue":
-		return &Property{
-			Type: "object",
-			Properties: map[string]Property{
-				"value": {
-					Type: "integer",
-				},
-			},
-		}, nil
-	case "StringValue", "TimeValue", "BytesValue":
-		return &Property{
-			Type: "object",
-			Properties: map[string]Property{
-				"value": {
-					Type: "string",
-				},
-			},
-		}, nil
-	case "MapValue":
-		return &Property{
-			Type: "object",
-			Properties: map[string]Property{
-				"value": {
-					Type: "object",
-				},
-			},
-		}, nil
-
-	}
-
 	fmt.Printf("WARNING: unsupported type: %s (%s)\n", inputType.Name(), inputType)
 	return nil, nil
 }
@@ -182,7 +142,7 @@ func (b *builder) readStruct(name string, parent, inputType reflect.Type, indent
 	}
 
 	if inputType.Implements(converterInterface) {
-		if inputType.Kind() == reflect.Ptr {
+		if inputType.Kind() == reflect.Pointer {
 			inputType = inputType.Elem()
 		}
 		returns := reflect.New(inputType).MethodByName("ToRego").Call(nil)
