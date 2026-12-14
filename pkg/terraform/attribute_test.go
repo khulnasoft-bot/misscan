@@ -336,3 +336,71 @@ func TestAttributeDecodeVarType(t *testing.T) {
 	assert.True(t, typ.IsListType() || typ.IsCollectionType() || typ.IsTupleType())
 	_ = defs
 }
+
+func TestAttributeAsStringValuesOrDefault(t *testing.T) {
+	blocks := parseBlocks(t, `resource "test" "a" {
+  present = ["x", "y"]
+}`)
+	require.Len(t, blocks, 1)
+	parent := blocks[0]
+
+	// nil attribute -> caller-supplied defaults marked as defaults
+	var nilAttr *Attribute
+	defs := nilAttr.AsStringValuesOrDefault(parent, "d1", "d2")
+	require.Len(t, defs, 2)
+	assert.Equal(t, "d1", defs[0].Value())
+	assert.True(t, defs[0].GetMetadata().IsDefault())
+
+	// present attribute -> parsed values
+	got := parent.GetAttribute("present").AsStringValuesOrDefault(parent, "d1")
+	require.Len(t, got, 2)
+	assert.Equal(t, "x", got[0].Value())
+}
+
+func TestAttributeExtractListValues(t *testing.T) {
+	// traversals in the expression surface their root names
+	ref := attrFor(t, "ref", `aws_s3_bucket.b.arn`)
+	assert.Equal(t, []string{"aws_s3_bucket"}, ref.extractListValues())
+
+	// literal expressions have no variables
+	lit := attrFor(t, "lit", `"static"`)
+	assert.Empty(t, lit.extractListValues())
+}
+
+func TestAttributeIsEmptyNull(t *testing.T) {
+	// `null` literal evaluates to cty null; isNullAttributeEmpty returns
+	// false for literal values so IsEmpty reports false here
+	nullAttr := attrFor(t, "x", `null`)
+	assert.True(t, nullAttr.Value().IsNull())
+	assert.False(t, nullAttr.IsEmpty())
+
+	// function calls also count as non-empty
+	fn := attrFor(t, "f", `upper("a")`)
+	assert.False(t, fn.IsEmpty())
+
+	// non-empty string
+	assert.False(t, attrFor(t, "s", `"v"`).IsEmpty())
+	assert.True(t, attrFor(t, "s", `"v"`).IsNotEmpty())
+}
+
+func TestAttributeEqualsTypes(t *testing.T) {
+	// bool attribute
+	b := attrFor(t, "en", `true`)
+	assert.True(t, b.Equals(true))
+	assert.False(t, b.Equals(false))
+	assert.False(t, b.Equals("true")) // bool branch compares against bool only
+
+	// number attribute
+	n := attrFor(t, "num", `5`)
+	assert.True(t, n.Equals(5))
+	assert.False(t, n.Equals(6))
+	assert.False(t, n.Equals("5")) // non-numeric checkValue fails conversion
+
+	// collection attribute hits the fallthrough -> false
+	l := attrFor(t, "l", `["a"]`)
+	assert.False(t, l.Equals("a"))
+
+	// NotEqual is the negation
+	assert.True(t, attrFor(t, "s", `"a"`).NotEqual("b"))
+	assert.False(t, attrFor(t, "s", `"a"`).NotEqual("a"))
+}
