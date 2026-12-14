@@ -1,8 +1,9 @@
 package iam
 
 import (
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 	"github.com/liamg/iamgo"
+
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 type IAM struct {

@@ -8,14 +8,14 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/khulnasoft-lab/misscan/pkg/terraform/context"
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
-
 	"github.com/hashicorp/hcl/v2"
 	"github.com/hashicorp/hcl/v2/ext/typeexpr"
 	"github.com/hashicorp/hcl/v2/hclsyntax"
 	"github.com/zclconf/go-cty/cty"
 	"github.com/zclconf/go-cty/cty/gocty"
+
+	"github.com/khulnasoft-lab/misscan/pkg/terraform/context"
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 type Attribute struct {

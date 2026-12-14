@@ -59,7 +59,7 @@ func expandDynamicChildren(b *Block) {
 			continue
 		}
 		var made bool
-		fe.Each(func(key, val cty.Value) {
+		_ = fe.Each(func(key, val cty.Value) {
 			made = true
 			c := content.Clone(key)
 			c.hclBlock.Type = label
@@ -72,7 +72,8 @@ func expandDynamicChildren(b *Block) {
 			kept = append(kept, child)
 		}
 	}
-	b.childBlocks = append(kept, generated...)
+	kept = append(kept, generated...)
+	b.childBlocks = kept
 }
 
 func expandBlock(b *Block) Blocks {
@@ -95,7 +96,7 @@ func expandBlock(b *Block) Blocks {
 
 	if feAttr := b.GetAttribute("for_each"); feAttr != nil && feAttr.IsResolvable() {
 		var clones Blocks
-		feAttr.Each(func(key, val cty.Value) {
+		_ = feAttr.Each(func(key, val cty.Value) {
 			var idx cty.Value
 			if key.Type() == cty.String {
 				idx = key

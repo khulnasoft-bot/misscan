@@ -51,19 +51,19 @@ func IntFromInt32(value int32, m Metadata) IntValue {
 
 func IntDefault(value int, m Metadata) IntValue {
 	b := Int(value, m)
-	b.BaseAttribute.metadata.isDefault = true
+	b.metadata.isDefault = true
 	return b
 }
 
 func IntUnresolvable(m Metadata) IntValue {
 	b := Int(0, m)
-	b.BaseAttribute.metadata.isUnresolvable = true
+	b.metadata.isUnresolvable = true
 	return b
 }
 
 func IntExplicit(value int, m Metadata) IntValue {
 	b := Int(value, m)
-	b.BaseAttribute.metadata.isExplicit = true
+	b.metadata.isExplicit = true
 	return b
 }
 

@@ -71,19 +71,19 @@ func Bytes(value []byte, m Metadata) BytesValue {
 
 func BytesDefault(value []byte, m Metadata) BytesValue {
 	b := Bytes(value, m)
-	b.BaseAttribute.metadata.isDefault = true
+	b.metadata.isDefault = true
 	return b
 }
 
 func BytesExplicit(value []byte, m Metadata) BytesValue {
 	b := Bytes(value, m)
-	b.BaseAttribute.metadata.isExplicit = true
+	b.metadata.isExplicit = true
 	return b
 }
 
 func BytesUnresolvable(m Metadata) BytesValue {
 	b := Bytes(nil, m)
-	b.BaseAttribute.metadata.isUnresolvable = true
+	b.metadata.isUnresolvable = true
 	return b
 }
 

@@ -1,8 +1,9 @@
 package ec2
 
 import (
-	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 	"github.com/owenrumney/squealer/pkg/squealer"
+
+	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
 
 type Instance struct {

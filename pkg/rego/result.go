@@ -5,9 +5,10 @@ import (
 	"io/fs"
 	"strconv"
 
+	"github.com/open-policy-agent/opa/rego"
+
 	"github.com/khulnasoft-lab/misscan/pkg/scan"
 	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
-	"github.com/open-policy-agent/opa/rego"
 )
 
 type regoResult struct {

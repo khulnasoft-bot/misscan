@@ -14,13 +14,11 @@ import (
 
 	"github.com/khulnasoft-lab/misscan/internal/rules"
 	"github.com/khulnasoft-lab/misscan/pkg/framework"
+	_ "github.com/khulnasoft-lab/misscan/pkg/rego"
+	_ "github.com/khulnasoft-lab/misscan/pkg/rules"
 	dftypes "github.com/khulnasoft-lab/misscan/pkg/types"
 	ruleTypes "github.com/khulnasoft-lab/misscan/pkg/types/rules"
 	"github.com/khulnasoft-lab/tunnel-audit/specs"
-
-	// Register every bundled check (tunnel-audit imports).
-	_ "github.com/khulnasoft-lab/misscan/pkg/rego"
-	_ "github.com/khulnasoft-lab/misscan/pkg/rules"
 )
 
 // knownSpecs lists the compliance spec IDs embedded in tunnel-audit.
