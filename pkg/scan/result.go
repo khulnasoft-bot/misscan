@@ -3,6 +3,7 @@ package scan
 import (
 	"fmt"
 	"io/fs"
+	"path"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -10,6 +11,14 @@ import (
 	"github.com/khulnasoft-lab/misscan/pkg/severity"
 	misscanTypes "github.com/khulnasoft-lab/misscan/pkg/types"
 )
+
+func joinReportPath(base, name string) string {
+	name = strings.ReplaceAll(name, "\\", "/")
+	if volume := filepath.VolumeName(base); volume != "" {
+		return filepath.Join(base, name)
+	}
+	return path.Join(base, name)
+}
 
 type Status uint8
 
@@ -116,7 +125,7 @@ func (r *Result) AbsolutePath(fsRoot string, metadata misscanTypes.Metadata) str
 	if rng.GetSourcePrefix() != "" && !strings.HasPrefix(rng.GetSourcePrefix(), ".") {
 		return rng.GetFilename()
 	}
-	return filepath.Join(fsRoot, rng.GetLocalFilename())
+	return joinReportPath(fsRoot, rng.GetLocalFilename())
 }
 
 func (r *Result) RelativePathTo(fsRoot, to string, metadata misscanTypes.Metadata) string {
@@ -134,14 +143,16 @@ func (r *Result) RelativePathTo(fsRoot, to string, metadata misscanTypes.Metadat
 	if rng.GetSourcePrefix() != "" && !strings.HasPrefix(rng.GetSourcePrefix(), ".") {
 		return absolute
 	}
-	if !strings.HasPrefix(rng.GetLocalFilename(), strings.TrimSuffix(fsRoot, "/")) {
+	localFilename := strings.ReplaceAll(rng.GetLocalFilename(), "\\", "/")
+	normalizedRoot := strings.TrimSuffix(strings.ReplaceAll(fsRoot, "\\", "/"), "/")
+	if !strings.HasPrefix(localFilename, normalizedRoot) {
 		return absolute
 	}
 	relative, err := filepath.Rel(to, rng.GetLocalFilename())
 	if err != nil {
 		return absolute
 	}
-	return relative
+	return filepath.ToSlash(relative)
 }
 
 type Results []Result
