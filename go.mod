@@ -6,7 +6,7 @@ require (
 	github.com/alecthomas/chroma v0.10.0
 	github.com/antchfx/htmlquery v1.3.6
 	github.com/google/uuid v1.6.0
-	github.com/hashicorp/hcl/v2 v2.25.0
+	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/khulnasoft-lab/tunnel-audit v0.0.0-20250608095859-7e4d77c0a36e
 	github.com/liamg/iamgo v0.0.9
 	github.com/liamg/memoryfs v1.6.0
